@@ -4,7 +4,7 @@ import { Button, List, Text } from "@particle-academy/react-native-fancy";
 import { listRepairs, type Repair } from "@/api/repairs";
 import { useResource } from "@/api/useResource";
 import { ErrorView } from "@/components/ErrorView";
-import { Heading, Page, Subheading } from "@/components/Page";
+import { GUTTER, Heading, Page, Subheading } from "@/components/Page";
 import { RepairRow, toItem } from "@/components/RepairRow";
 import { labels } from "@/labels";
 import { useAppTheme } from "@/theme/AppTheme";
@@ -48,14 +48,14 @@ export default function Home() {
         onRefresh={refresh}
         contentContainerStyle={{ paddingBottom: 24 }}
         header={
-          <View style={{ padding: 20, paddingBottom: 8, gap: 24 }}>
+          <View style={{ padding: GUTTER, paddingBottom: 8, gap: 24 }}>
             <Heading note={data && labels.home.open(open.length)} testID="home-heading">{labels.home.place}</Heading>
             {data ? <VisitPanel visit={nextVisit(data)} /> : null}
             {data ? <Subheading>{labels.home.newest}</Subheading> : null}
           </View>
         }
         footer={
-          <View style={{ padding: 20 }}>
+          <View style={{ padding: GUTTER }}>
             <Button color="accent" size="lg" icon="square-pen" onPress={() => router.navigate("/report")} testID="home-report">
               {labels.home.report}
             </Button>

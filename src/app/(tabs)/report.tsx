@@ -6,7 +6,7 @@ import { ApiError } from "@/api/client";
 import { sendRepair, type NewRepair, type Repair } from "@/api/repairs";
 import { Choice } from "@/components/Choice";
 import { errorText } from "@/components/ErrorView";
-import { Heading, Page } from "@/components/Page";
+import { GUTTER, Heading, Page } from "@/components/Page";
 import { labels } from "@/labels";
 import { check, EMPTY, FIELDS, fromServer, newKey, type Field, type FieldErrors } from "@/reportForm";
 import { useAppTheme } from "@/theme/AppTheme";
@@ -122,7 +122,7 @@ export default function Report() {
           automaticallyAdjustKeyboardInsets
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode="interactive"
-          contentContainerStyle={{ padding: 20, gap: 20 }}
+          contentContainerStyle={{ padding: GUTTER, gap: 20 }}
         >
           <Heading note={say.intro} testID="report-heading">{say.heading}</Heading>
           {sent ? (

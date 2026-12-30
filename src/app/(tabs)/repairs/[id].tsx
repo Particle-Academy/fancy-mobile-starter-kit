@@ -7,7 +7,7 @@ import { ApiError } from "@/api/client";
 import { deleteRepair, finishRepair, getRepair } from "@/api/repairs";
 import { useResource } from "@/api/useResource";
 import { ErrorView, errorText } from "@/components/ErrorView";
-import { Heading } from "@/components/Page";
+import { GUTTER, Heading } from "@/components/Page";
 import { StatusMark } from "@/components/RepairRow";
 import { labels } from "@/labels";
 import { useAppTheme } from "@/theme/AppTheme";
@@ -67,7 +67,7 @@ export default function RepairDetail() {
     <>
       <ScrollView
         testID="repair"
-        contentContainerStyle={{ padding: 20, paddingTop: 8, gap: 20, paddingLeft: 20 + insets.left, paddingRight: 20 + insets.right }}
+        contentContainerStyle={{ padding: GUTTER, paddingTop: 8, gap: 20, paddingLeft: GUTTER + insets.left, paddingRight: GUTTER + insets.right }}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor={colors["text-muted"]} />}
       >
         <View style={{ gap: 8 }}>

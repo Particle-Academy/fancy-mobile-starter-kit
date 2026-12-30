@@ -30,16 +30,16 @@ function must(ok, message) {
 const ENTITY = { "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&apos;": "'" };
 const plain = (s) => s.replace(/&(amp|lt|gt|quot|apos);/g, (e) => ENTITY[e]).replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)));
 
-/** The accessibility tree of the window in front, as a flat list with parents. */
+/** The accessibility tree of the window in front, as a flat list with parents. A text with a " in it is written between ' marks. */
 function parse(xml) {
   const nodes = [];
   const stack = [];
-  for (const [tag, close, attributes, empty] of xml.matchAll(/<(\/?)node\b((?:[^>"]|"[^"]*")*?)(\/?)>/g)) {
+  for (const [tag, close, attributes, empty] of xml.matchAll(/<(\/?)node\b((?:[^>"']|"[^"]*"|'[^']*')*?)(\/?)>/g)) {
     if (close) {
       stack.pop();
       continue;
     }
-    const a = Object.fromEntries([...attributes.matchAll(/([\w-]+)="([^"]*)"/g)].map(([, k, v]) => [k, plain(v)]));
+    const a = Object.fromEntries([...attributes.matchAll(/([\w-]+)=(?:"([^"]*)"|'([^']*)')/g)].map(([, k, v, w]) => [k, plain(v ?? w)]));
     const [left, top, right, bottom] = (a.bounds.match(/-?\d+/g) ?? []).map(Number);
     must(bottom !== undefined, `A node without bounds: ${tag}`);
     const node = {
@@ -71,6 +71,13 @@ async function dump() {
 
 const words = (node) => [node.desc, node.text, ...node.children.map(words)].filter(Boolean).join(" ");
 const byId = (nodes, id) => nodes.find((n) => n.id === id);
+/**
+ * What can be read inside a box. React Native may put the words of a `View` beside it in the tree
+ * instead of under it, so the place on the screen decides.
+ */
+const wordsInside = (nodes, box) => nodes
+  .filter((n) => n.left >= box.left && n.right <= box.right && n.top >= box.top && n.bottom <= box.bottom)
+  .flatMap((n) => [n.desc, n.text]).filter(Boolean).join(" ");
 
 /** Waits until `test(nodes)` gives something, and returns that. */
 async function until(what, test, ms = 15_000) {
@@ -85,7 +92,7 @@ async function until(what, test, ms = 15_000) {
 const see = (id) => until(`"${id}" on the screen`, (nodes) => byId(nodes, id));
 const says = (id, text) => until(`"${id}" says "${text}"`, (nodes) => {
   const n = byId(nodes, id);
-  return n && words(n).includes(text) && n;
+  return n && wordsInside(nodes, n).includes(text) && n;
 });
 const gone = (id) => until(`"${id}" gone`, (nodes) => !byId(nodes, id));
 

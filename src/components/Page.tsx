@@ -4,6 +4,9 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Text } from "@particle-academy/react-native-fancy";
 import { useAppTheme } from "@/theme/AppTheme";
 
+/** The margin at both sides of a screen. The rows of a `List` have the same one, so titles and rows line up. */
+export const GUTTER = 16;
+
 /** The space around a screen of a tab: clear of the clock, the camera and the rounded corners. */
 export function Page({ children, testID }: { children: ReactNode; testID: string }) {
   const insets = useSafeAreaInsets();

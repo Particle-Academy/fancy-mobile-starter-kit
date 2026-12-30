@@ -7,7 +7,7 @@ import { listRepairs, type Repair, type RepairStatus } from "@/api/repairs";
 import { useResource } from "@/api/useResource";
 import { Choice } from "@/components/Choice";
 import { ErrorView, errorText } from "@/components/ErrorView";
-import { Heading, Page } from "@/components/Page";
+import { GUTTER, Heading, Page } from "@/components/Page";
 import { RepairRow, toItem } from "@/components/RepairRow";
 import { labels } from "@/labels";
 
@@ -50,7 +50,7 @@ export default function Repairs() {
         onRefresh={refresh}
         contentContainerStyle={{ paddingBottom: 24 }}
         header={
-          <View style={{ padding: 20, paddingBottom: 12, gap: 16 }}>
+          <View style={{ padding: GUTTER, paddingBottom: 12, gap: 16 }}>
             <Heading note={data && labels.repairs.count(shown.length)} testID="repairs-heading">{labels.repairs.heading}</Heading>
             {error && data ? (
               <View testID="repairs-old" accessibilityLiveRegion="polite">
