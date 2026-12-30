@@ -40,6 +40,9 @@
     "typescript": "~6.0.3"
   },
   "overrides": {
+    "react-native-gesture-handler": "~3.3.0",
+    "react-native-reanimated": "4.7.1",
+    "react-native-worklets": "0.13.3",
     "react-dom": "19.3.0",
     "source-map-js": "^1.2.2",
     "react-native-svg": {

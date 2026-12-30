@@ -147,6 +147,9 @@ The errors that a server sends are shown as they are: let your backend answer in
   `lucide-react-native` puts all of its icons in the app.
 - **`overrides` in `package.json`** replace old packages with known weaknesses, deep in Expo's and
   Jest's own tools. After an upgrade of Expo, try without each one and run `npm audit`.
+  The first three are different: they hold packages with native code at the version this Expo is made
+  for. Without them npm takes the newest, and the Android app does not build. After an upgrade of Expo
+  `npm test` says which version each one needs.
 - **Upgrade Expo** with `npx expo install expo@latest --fix`. It sets the versions that belong
   together; do not raise `react` or `react-native` on their own.
 - **The identifiers** `com.example...` in `app.json` must be your own before the first upload to a
