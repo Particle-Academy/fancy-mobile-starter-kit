@@ -249,6 +249,9 @@ async function check(name, body) {
 // ---- The checks ------------------------------------------------------------
 
 sh("settings put secure show_ime_with_hard_keyboard 1");
+// A slow emulator puts "System UI isn't responding" over the app, and then nothing below can be read.
+// If it is the app itself that stops or hangs, the last check finds that in the log.
+sh("settings put global hide_error_dialogs 1");
 sh("cmd uimode night no");
 sh("settings put system font_scale 1.0");
 adb("logcat", "-c");

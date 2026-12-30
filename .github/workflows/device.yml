@@ -97,7 +97,7 @@ jobs:
 
   ios:
     runs-on: macos-26
-    timeout-minutes: 90
+    timeout-minutes: 105
     env:
       DEVICE: iPhone 17
       OS: "26.5"
@@ -147,12 +147,10 @@ jobs:
             -derivedDataPath "$RUNNER_TEMP/tests" > device-out/build-tests.txt 2>&1 || { grep "error:" device-out/build-tests.txt; exit 1; }
 
       - name: Work the app
-        timeout-minutes: 30
+        timeout-minutes: 45
         env:
           TEST_RUNNER_SHOTS: ${{ github.workspace }}/device-out
         run: |
-          node .github/device/https-backend.mjs "$RUNNER_TEMP/certificates" > device-out/backend.txt 2>&1 &
-          backend=$!
           # Switches the simulator between light and dark when a test asks for it.
           (cd device-out && while sleep 0.5; do
             if [ -f want-mode ] && ! cmp -s want-mode has-mode; then
@@ -160,11 +158,37 @@ jobs:
             fi
           done) > /dev/null 2>&1 &
           switch=$!
-          xcodebuild test-without-building -project .github/device/ios/DeviceTests.xcodeproj -scheme DeviceTests -destination "id=$SIMULATOR" \
-            -derivedDataPath "$RUNNER_TEMP/tests" > device-out/tests.txt 2>&1 && code=0 || code=$?
-          kill $switch $backend
+          work() {
+            node .github/device/https-backend.mjs "$RUNNER_TEMP/certificates" > device-out/backend.txt 2>&1 &
+            backend=$!
+            since=$(date "+%Y-%m-%d %H:%M:%S")
+            xcodebuild test-without-building -project .github/device/ios/DeviceTests.xcodeproj -scheme DeviceTests -destination "id=$SIMULATOR" \
+              -derivedDataPath "$RUNNER_TEMP/tests" > device-out/tests.txt 2>&1 && code=0 || code=$?
+            kill $backend
+            grep -E "error:|Test Case.*(passed|failed)|Executed|TEST" device-out/tests.txt || true
+          }
+          # The simulator's own certificate service sometimes stops answering. Then every connection is
+          # asked for trust and none is made, whatever the app does. Only that is a reason to start again.
+          stalled() {
+            xcrun simctl spawn "$SIMULATOR" log show --start "$since" --style compact --predicate 'process == "HelloWorld"' > device-out/first-app-log.txt || return 1
+            asked=$(grep -c "asked to evaluate TLS Trust" device-out/first-app-log.txt || true)
+            made=$(grep -c "TLS handshake complete" device-out/first-app-log.txt || true)
+            echo "Connections: $asked asked for trust, $made made"
+            [ "$asked" -ge $((made + 5)) ]
+          }
+          work
+          if [ $code != 0 ] && stalled; then
+            echo "::warning::The simulator stopped checking certificates. It is restarted, and all tests run again."
+            mkdir -p device-out/first
+            mv device-out/tests.txt device-out/first-app-log.txt device-out/first/
+            mv device-out/*.png device-out/first/ 2>/dev/null || true
+            rm -f device-out/want-mode device-out/has-mode
+            xcrun simctl shutdown "$SIMULATOR"
+            xcrun simctl bootstatus "$SIMULATOR" -b
+            work
+          fi
+          kill $switch
           rm -f device-out/want-mode device-out/has-mode
-          grep -E "error:|Test Case.*(passed|failed)|Executed|TEST" device-out/tests.txt
           exit $code
 
       - name: No crash report and no JavaScript error
