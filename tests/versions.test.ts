@@ -14,7 +14,7 @@ test("every package with native code has the version this Expo is made for", () 
     checked++;
     const have = read(path).version.split(/[.-]/).map(Number);
     const want = wanted.replace(/^[~^]/, "").split(/[.-]/).map(Number);
-    const patch = /^[~^]/.test(wanted) ? have[2] >= want[2] : have[2] === want[2];
+    const patch = /^[~^]/.test(wanted) ? have[2]! >= want[2]! : have[2] === want[2];
     if (have[0] !== want[0] || have[1] !== want[1] || !patch) wrong.push(`${name} ${have.join(".")} (${wanted})`);
   }
   expect(checked).toBeGreaterThan(10);
