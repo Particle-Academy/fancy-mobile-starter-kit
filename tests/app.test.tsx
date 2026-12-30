@@ -1,4 +1,5 @@
 import { act, fireEvent, renderRouter, screen, waitFor } from "expo-router/testing-library";
+import { userEvent } from "@testing-library/react-native";
 import { router } from "expo-router";
 import { StyleSheet, TextInput } from "react-native";
 import { labels } from "@/labels";
@@ -14,7 +15,8 @@ jest.mock("expo-constants", () => {
 // The whole app in memory: its real screens and navigation, with a made-up server.
 const open = (initialUrl: string) => renderRouter("./src/app", { initialUrl });
 const see = (id: string) => screen.findByTestId(id);
-const press = async (id: string) => fireEvent.press(await see(id));
+// As a finger does it, on the native view: fireEvent.press also finds a handler that the view no longer has.
+const press = async (id: string) => userEvent.press(await see(id));
 const type = async (id: string, text: string) => fireEvent.changeText(await see(id), text);
 const rows = () => screen.queryAllByTestId(/^repairs-list-item-/).map((row) => row.props.testID.replace(/.*-/, ""));
 
