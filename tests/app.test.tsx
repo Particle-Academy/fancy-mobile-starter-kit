@@ -236,6 +236,22 @@ describe("the form", () => {
     expect(posts(server)[2]!.headers["Idempotency-Key"]).not.toBe(keys[0]);
   });
 
+  test("a report that was changed after a failed try has a new mark, so the server cannot answer with the old one", async () => {
+    const server = fakeServer((method) => (method === "POST" ? "offline" : [200, []]));
+    await open("/report");
+    await fill();
+    await press("report-send");
+    await see("report-not-sent");
+    await type("report-details", "It stays dark, and it smells burnt");
+    await press("report-send");
+    await waitFor(() => expect(posts(server)).toHaveLength(2));
+    await see("report-not-sent");
+    await press("report-when-urgent");
+    await press("report-send");
+    await waitFor(() => expect(posts(server)).toHaveLength(3));
+    expect(new Set(posts(server).map((c) => c.headers["Idempotency-Key"])).size).toBe(3);
+  });
+
   test("while it is on its way it cannot be sent again", async () => {
     let arrive!: (answer: [number, unknown]) => void;
     const server = fakeServer((method) => (method === "POST" ? new Promise((done) => (arrive = done)) : [200, []]));

@@ -31,5 +31,5 @@ export function fromServer(fields: Record<string, string>): { errors: FieldError
   return { errors, rest: rest.join(" ") };
 }
 
-/** Marks one filled-in report, so that sending it twice does not make two. */
+/** Marks one report as it was written, so that sending it twice does not make two. */
 export const newKey = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;

@@ -77,7 +77,7 @@ const en = {
     notSent: "Not sent",
     kept: "What you wrote is still here.",
     checkFields: "Look at the fields marked below.",
-    unknown: "It may have arrived all the same. Sending again is safe: it is not counted twice.",
+    unknown: "It may have arrived all the same. Sending it again unchanged is safe: it is not counted twice. If you change it, it counts as a new report.",
     again: "Try again",
     sent: "Report sent",
     sentText: (title: string, room: string) => `"${title}" in room ${room} is on the list.`,

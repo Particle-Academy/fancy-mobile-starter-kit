@@ -50,7 +50,8 @@ export default function Report() {
   const [notSent, setNotSent] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState<Repair | null>(null);
-  const key = useRef(newKey());
+  /** The last report that was sent, and its mark. */
+  const last = useRef({ content: "", key: "" });
   const inputs = useRef<Partial<Record<Field, InputRef | null>>>({});
   const page = useRef<ComponentRef<typeof ScrollView>>(null);
 
@@ -59,7 +60,7 @@ export default function Report() {
     setErrors({});
     setNotSent(null);
     setSent(null);
-    key.current = newKey();
+    last.current = { content: "", key: "" };
   }
 
   function fail(reason: string, wrong: FieldErrors) {
@@ -77,7 +78,12 @@ export default function Report() {
     setNotSent(null);
     setSending(true);
     try {
-      setSent(await sendRepair({ ...report, title: report.title.trim(), room: report.room.trim(), email: report.email.trim() }, key.current));
+      const repair = { ...report, title: report.title.trim(), room: report.room.trim(), email: report.email.trim() };
+      // The same report keeps its mark. A changed one gets a new mark: with the old one, a server that
+      // has the first version would answer with that, and the change would be lost.
+      const content = JSON.stringify(repair);
+      if (content !== last.current.content) last.current = { content, key: newKey() };
+      setSent(await sendRepair(repair, last.current.key));
     } catch (reason) {
       const error = reason instanceof ApiError ? reason : new ApiError("unreadable");
       const { errors: marked, rest } = fromServer(error.fields);

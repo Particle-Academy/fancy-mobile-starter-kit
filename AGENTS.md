@@ -104,7 +104,8 @@ The client reads what most frameworks send:
 | no answer in 10 seconds, no connection, no JSON | `timeout`, `offline`, `unreadable` |
 
 After a timeout nobody knows whether the server did what was asked. So the form sends an
-`Idempotency-Key` header that stays the same when a person tries again. Your backend should keep it
+`Idempotency-Key` header that stays the same when a person sends the same report again, and is new
+when they changed something. Your backend should keep it
 and answer a repeat with the first result, as `example-backend/server.mjs` does.
 
 ## Never in the app
