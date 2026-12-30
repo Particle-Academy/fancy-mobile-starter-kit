@@ -1,0 +1,71 @@
+{
+  "name": "fancy-mobile-starter-kit",
+  "version": "0.1.0",
+  "description": "A starter app for iOS and Android with Expo and the Fancy Dev Kit, for any backend.",
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Particle-Academy/fancy-mobile-starter-kit.git"
+  },
+  "main": "expo-router/entry",
+  "scripts": {
+    "start": "node example-backend/start.mjs",
+    "android": "node example-backend/start.mjs --android",
+    "ios": "node example-backend/start.mjs --ios",
+    "backend": "node example-backend/server.mjs",
+    "test": "jest",
+    "typecheck": "tsc --noEmit",
+    "bundle": "node scripts/bundle.mjs"
+  },
+  "dependencies": {
+    "@particle-academy/react-native-fancy": ">=0.1.0 <2.0",
+    "expo": "~58.1.5",
+    "expo-constants": "~58.0.16",
+    "expo-linking": "~58.0.18",
+    "expo-router": "~58.1.2",
+    "lucide-react-native": "^1.96.0",
+    "react": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-screens": "~4.31.0",
+    "react-native-svg": "15.16.0"
+  },
+  "devDependencies": {
+    "@testing-library/react-native": "^14.2.0",
+    "@types/jest": "^30.0.0",
+    "@types/react": "~19.3.0",
+    "jest": "^30.0.0",
+    "jest-expo": "~58.0.18",
+    "typescript": "~6.0.3"
+  },
+  "overrides": {
+    "react-dom": "19.3.0",
+    "source-map-js": "^1.2.2",
+    "react-native-svg": {
+      "css-select": "^7.0.0",
+      "css-what": "^8.1.0",
+      "domutils": "^4.1.2"
+    },
+    "@expo/fingerprint": {
+      "minimatch": "^11.0.31"
+    },
+    "@jest/reporters@^30.0.0": {
+      "glob": "^14.0.9"
+    },
+    "jest-config@^30.0.0": {
+      "glob": "^14.0.9"
+    },
+    "jest-runtime@^30.0.0": {
+      "glob": "^14.0.9"
+    },
+    "test-exclude@^7.0.0": {
+      "glob": "^14.0.9",
+      "minimatch": "^11.0.31"
+    },
+    "parse5": "^8.1.1"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "expo": {
+    "name": "HelloWorld",
+    "slug": "helloworld",
+    "scheme": "helloworld",
+    "version": "1.0.0",
+    "orientation": "default",
+    "userInterfaceStyle": "automatic",
+    "icon": "./assets/icon.png",
+    "ios": {
+      "bundleIdentifier": "com.example.helloworld",
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.example.helloworld",
+      "adaptiveIcon": {
+        "backgroundColor": "#1b5e4b",
+        "foregroundImage": "./assets/icon-android.png"
+      }
+    },
+    "plugins": ["expo-router"],
+    "extra": {
+      "apiUrl": {
+        "development": "http://localhost:4000",
+        "release": ""
+      }
+    }
+  }
+}

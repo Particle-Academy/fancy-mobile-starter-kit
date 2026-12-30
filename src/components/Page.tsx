@@ -1,0 +1,33 @@
+import type { ReactNode } from "react";
+import { View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Text } from "@particle-academy/react-native-fancy";
+import { useAppTheme } from "@/theme/AppTheme";
+
+/** The space around a screen of a tab: clear of the clock, the camera and the rounded corners. */
+export function Page({ children, testID }: { children: ReactNode; testID: string }) {
+  const insets = useSafeAreaInsets();
+  return (
+    <View
+      testID={testID}
+      style={{ flex: 1, backgroundColor: useAppTheme().page, paddingTop: insets.top, paddingLeft: insets.left, paddingRight: insets.right }}
+    >
+      {children}
+    </View>
+  );
+}
+
+/** The name of a screen, and a line under it. */
+export function Heading({ children, note, testID }: { children: string; note?: string; testID?: string }) {
+  return (
+    <View style={{ gap: 4 }}>
+      <Text role="heading" testID={testID} weight="bold" style={{ fontSize: 30, lineHeight: 36 }}>{children}</Text>
+      {note ? <Text color="muted" testID={testID && `${testID}-note`}>{note}</Text> : null}
+    </View>
+  );
+}
+
+/** The name of a part of a screen. */
+export function Subheading({ children }: { children: string }) {
+  return <Text role="heading" size="sm" weight="semibold" color="muted">{children}</Text>;
+}
