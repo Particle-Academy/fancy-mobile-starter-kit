@@ -162,6 +162,7 @@ The errors that a server sends are shown as they are: let your backend answer in
 ## What has been tested where
 
 Unit tests, with the real screens and navigation in memory; the JavaScript bundles for Android and
-iOS. The app has **not** run on a phone, an emulator or a simulator yet, and nobody has used it
-with TalkBack or VoiceOver, on a tablet or in landscape. Check those yourself, and do not tell
-anyone that it works there before you have.
+iOS; and the release build, worked by a script on an Android 16 emulator and an iPhone 17 simulator
+with iOS 26. Working without a server and refusing an http address were tried on Android only. Nobody
+has used it on a real phone, on a tablet, in landscape, or with TalkBack or VoiceOver. Check those
+yourself, and do not tell anyone that it works there before you have.

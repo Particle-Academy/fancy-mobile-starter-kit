@@ -4,7 +4,7 @@ import { Button, List, Text } from "@particle-academy/react-native-fancy";
 import { listRepairs, type Repair } from "@/api/repairs";
 import { useResource } from "@/api/useResource";
 import { ErrorView } from "@/components/ErrorView";
-import { GUTTER, Heading, Page, Subheading } from "@/components/Page";
+import { BIG_TEXT_LIMIT, GUTTER, Heading, Page, Subheading } from "@/components/Page";
 import { RepairRow, toItem } from "@/components/RepairRow";
 import { labels } from "@/labels";
 import { useAppTheme } from "@/theme/AppTheme";
@@ -21,7 +21,7 @@ function VisitPanel({ visit }: { visit: Repair | undefined }) {
   return (
     <View testID="next-visit" style={{ backgroundColor: panel.fill, borderRadius: 16, padding: 20, gap: 4 }}>
       <Text size="sm" weight="medium" style={{ color: panel.soft }}>{labels.home.nextVisit}</Text>
-      <Text weight="bold" style={{ color: panel.text, fontSize: 24, lineHeight: 30 }}>
+      <Text weight="bold" maxFontSizeMultiplier={BIG_TEXT_LIMIT} style={{ color: panel.text, fontSize: 24, lineHeight: 30 }}>
         {visit?.visitOn ? labels.longDate(visit.visitOn) : labels.home.noVisit}
       </Text>
       {visit ? <Text style={{ color: panel.soft }}>{labels.home.visit(visit.title, visit.room)}</Text> : null}

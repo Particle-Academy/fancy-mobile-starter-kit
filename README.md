@@ -47,8 +47,11 @@ dark lasts until the app is closed.
 
 ## What has run where
 
-The tests, the type check and the JavaScript bundles for Android and iOS. The app itself has
-**not** run on a phone, an emulator or a simulator yet.
+The release build of the app is worked by a script on an Android 16 emulator and an iPhone 17
+simulator with iOS 26: every tab, the list with its filter, the form with its errors, deleting after a
+question, dark mode and very large text. Without a server, and with an address that is not https, it was
+tried on Android only. It has **not** been tried on a real phone or a tablet, in landscape, or with
+TalkBack or VoiceOver.
 
 ## Next
 

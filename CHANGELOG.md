@@ -20,5 +20,5 @@ can break things. An app you already made does not change when the kit does.
 - An example backend with made-up data, for development only.
 - All words in one file.
 - Tests for the client, the example backend, the screens, the colours and the words; a check of the
-  release bundles; and device tests for an Android emulator and an iPhone simulator, which have not
-  run yet.
+  release bundles; and device tests that work the release build on an Android emulator and an iPhone
+  simulator.
