@@ -161,6 +161,14 @@ describe("one repair", () => {
   });
 });
 
+test("a finished repair is not called urgent, in the row nor by a screen reader", async () => {
+  fakeServer(withRepairs([{ ...REPAIRS[0]!, status: "done" }]));
+  await open("/repairs");
+  const row = await see("repairs-list-item-1");
+  expect(row).not.toHaveTextContent(/Urgent/);
+  expect(row.props.accessibilityLabel).toBe("Heating stays cold, Done, Room 109, reported 4 May");
+});
+
 describe("the form", () => {
   const fill = async () => {
     await type("report-title", " Lamp is broken ");

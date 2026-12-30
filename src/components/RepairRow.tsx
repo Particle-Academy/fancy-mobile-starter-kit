@@ -28,7 +28,7 @@ export function toItem(repair: Repair): RepairItem {
   const meta = labels.repairs.meta(room, labels.date(reportedOn));
   return {
     id, title, meta, repair,
-    accessibilityLabel: [title, labels.status[status], urgent && labels.repairs.urgent, meta].filter(Boolean).join(", "),
+    accessibilityLabel: [title, labels.status[status], urgent && status !== "done" && labels.repairs.urgent, meta].filter(Boolean).join(", "),
   };
 }
 
