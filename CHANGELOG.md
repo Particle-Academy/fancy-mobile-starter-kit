@@ -8,6 +8,13 @@ can break things. An app you already made does not change when the kit does.
 
 ## [Unreleased]
 
+### Security
+
+- New apps use a fixed glob release in Jest's development tools and coverage
+  collection. Existing app behavior is unchanged.
+  **Consumer action:** existing apps can update the glob overrides and lockfile
+  from this kit, then run `npm ci`.
+
 ## [0.1.0] - 2026-12-30
 
 ### Added
